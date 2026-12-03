@@ -144,15 +144,64 @@
 
 .cv-paper {
     overflow-wrap: anywhere;
+    font-size: 9.25pt;
+    line-height: 1.35;
+}
+
+.cv-paper :not(h1):not(h2) {
+    font-size: inherit !important;
+    line-height: inherit !important;
+}
+
+#resume-document .cv-profile {
+    margin-bottom: 5mm !important;
+}
+
+#resume-document .cv-profile > div:first-child {
+    padding-top: 2mm;
+}
+
+#resume-document .cv-profile h1 {
+    font-size: 18pt !important;
+    line-height: 1.1 !important;
 }
 
 .cv-section-title {
     border-bottom: 2px solid #171717;
     padding-bottom: 0.2rem;
     color: #111111;
-    font-size: 1.25rem;
+    font-size: 12.5pt;
     font-weight: 700;
-    line-height: 1.25;
+    line-height: 1.2;
+}
+
+@media screen {
+    .resume-preview {
+        container-type: inline-size;
+    }
+
+    @container (min-width: 560px) {
+        #resume-document {
+            padding: clamp(1rem, 5.7cqw, 2.25rem) !important;
+        }
+
+        #resume-document .cv-profile {
+            grid-template-columns: 6.5rem minmax(0, 1fr) !important;
+            gap: 1rem !important;
+        }
+
+        #resume-document .cv-profile img,
+        #resume-document .cv-profile > div:first-child > div {
+            width: 6.5rem !important;
+            height: 6.5rem !important;
+        }
+    }
+
+    @container (max-width: 559px) {
+        #resume-document .cv-profile {
+            grid-template-columns: minmax(0, 1fr) !important;
+        }
+    }
 }
 
 @media print {
@@ -201,13 +250,30 @@
         background: #ffffff !important;
         color: #111111 !important;
         box-shadow: none !important;
-        font-size: 10.5pt !important;
+        font-size: 9.25pt !important;
+        line-height: 1.35 !important;
+    }
+
+    #resume-document :not(h1):not(h2) {
+        font-size: inherit !important;
+        line-height: inherit !important;
+    }
+
+    #resume-document .cv-profile > div:first-child {
+        padding-top: 2mm;
+    }
+
+    #resume-document .cv-profile h1 {
+        font-size: 18pt !important;
+        line-height: 1.1 !important;
     }
 
     .cv-section-title {
         break-after: avoid-page;
         border-color: #171717 !important;
         color: #111111 !important;
+        font-size: 12.5pt !important;
+        line-height: 1.2 !important;
     }
 
     #resume-document a {
