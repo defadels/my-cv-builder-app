@@ -1132,7 +1132,7 @@ function exportPdf(): void {
 
             <section
                 aria-label="Pratinjau CV"
-                class="min-w-0"
+                class="resume-preview min-w-0"
                 :class="activeView === 'preview' ? 'block' : 'hidden xl:block'"
             >
                 <ResumePreview
